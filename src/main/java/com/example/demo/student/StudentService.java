@@ -32,7 +32,7 @@ public class StudentService {
         if(IStudentRepository.deleteById(id) == true){
             return Optional.ofNullable( IStudentRepository.save(student) );
         }else{
-            return null;
+            return Optional.empty();
         }
     }
 

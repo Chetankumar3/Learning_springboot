@@ -3,6 +3,7 @@ package com.example.demo.student;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -40,11 +41,12 @@ public class StudentController {
     @PostMapping
     public ResponseEntity<Student> addStudent(@RequestBody Student student){
         Student created = studentService.addStudent(student);
-        return ResponseEntity.ok(created);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Student> updateStudent(@RequestBody Student student, @PathVariable String id){
+        student.setId(id);
         Optional<Student> updated = studentService.updateStudent(student, id);
         if(updated.isEmpty()){
             return ResponseEntity.notFound().build();
